@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "node --watch src/server.js", "start": "node src/server.js", "test": "node --test tests/*.test.js"},
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
   "dependencies": {
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
@@ -13,10 +17,12 @@
     "express-rate-limit": "^8.2.1",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.19.1",
+    "mongoose": "9.13.6",
     "multer": "^2.0.2",
     "swagger-ui-express": "^5.0.1",
-    "zod": "^3.25.76"
+    "zod": "4.6.7"
   },
-  "devDependencies": {"supertest": "^7.1.4"}
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
 }

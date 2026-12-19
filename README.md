@@ -2,6 +2,18 @@
 
 A full-stack portfolio application for software development internship interviews. Real account management, recruiter verification, job lifecycle, resume processing, application tracking, notifications, analytics and explainable NLP skill intelligence. The project contains no seeded fake production records. The test suite uses explicitly synthetic fixtures.
 
+## Live portfolio demo
+
+[Open HireSense](https://hiresense-web-i7sv.onrender.com/) · [Browse demo jobs](https://hiresense-web-i7sv.onrender.com/jobs) · [Swagger UI](https://hiresense-web-i7sv.onrender.com/api/docs/)
+
+Use synthetic data only. This demo does not advertise real vacancies. Records may persist after your visit. Please do not upload private documents. Free hosting may take a moment to start.
+
+![HireSense landing page](docs/screenshots/landing.png)
+
+### What a match score means
+
+In a demo with 15 recognized requirements, the parser found evidence for 13. That gives 86.7% skill coverage. Python and FastAPI were not detected in that document. The percentage measures evidence for a particular listing and does not estimate model accuracy or a person's ability.
+
 ## Architecture
 
 ```mermaid
