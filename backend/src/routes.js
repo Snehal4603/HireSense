@@ -108,7 +108,7 @@ async function setStatus(app, status) {
   const result = await Application.findOneAndUpdate(
     { _id: app._id, status: previous },
     { $set: { status }, $push: { history: { status, at: new Date() } } },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!result) fail(409, "Application changed. Refresh and retry.");
   await notify(
@@ -191,7 +191,7 @@ r.put("/profile", ...candidate, async (req, res) => {
     await CandidateProfile.findOneAndUpdate(
       { user: req.user._id },
       { $set: body },
-      { new: true, upsert: true, runValidators: true },
+      { returnDocument: "after", upsert: true, runValidators: true },
     ),
   );
 });
@@ -219,12 +219,12 @@ r.put("/company", ...recruiter, async (req, res) => {
   const company = await Company.findOneAndUpdate(
     { owner: req.user._id },
     { $set: companyData },
-    { new: true, upsert: true, runValidators: true },
+    { returnDocument: "after", upsert: true, runValidators: true },
   );
   const profile = await RecruiterProfile.findOneAndUpdate(
     { user: req.user._id },
     { $set: { title, company: company._id } },
-    { new: true, upsert: true, runValidators: true },
+    { returnDocument: "after", upsert: true, runValidators: true },
   ).populate("company");
   res.json(profile);
 });
@@ -310,7 +310,7 @@ r.post("/saved-jobs/:id", ...candidate, async (req, res) => {
   const item = await SavedJob.findOneAndUpdate(
     { candidate: req.user._id, job: job._id },
     { $setOnInsert: { candidate: req.user._id, job: job._id } },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: "after" },
   );
   res.status(201).json(item);
 });
