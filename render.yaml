@@ -1,0 +1,44 @@
+envVarGroups:
+  - name: hiresense-shared
+    envVars:
+      - key: AI_SERVICE_KEY
+        generateValue: true
+services:
+  - type: web
+    name: hiresense-ai
+    runtime: python
+    plan: free
+    rootDir: ai-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: hiresense-shared
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+  - type: web
+    name: hiresense-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: hiresense-shared
+      - key: NODE_VERSION
+        value: "22.16.0"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: AI_URL
+        fromService:
+          name: hiresense-ai
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
